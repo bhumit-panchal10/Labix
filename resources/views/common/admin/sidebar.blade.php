@@ -74,6 +74,14 @@
                                     </li>
 
                                     <li class="nav-item">
+                                        <a class="nav-link menu-link @if (request()->routeIs('NewsLetter.index')) {{ 'active' }} @endif"
+                                            href="{{ route('NewsLetter.index') }}">
+                                            <i class="fa fa-envelope"></i>
+                                            <span data-key="t-dashboards">News Letter</span>
+                                        </a>
+                                    </li>
+
+                                    <li class="nav-item">
                                         <a class="nav-link menu-link @if (request()->routeIs('Specialty.index')) {{ 'active' }} @endif"
                                             href="{{ route('Specialty.index') }}">
                                             <i class="fa fa-user-md"></i>

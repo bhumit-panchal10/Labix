@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\PackageMaster;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class PackageMasterController extends Controller
 {
@@ -37,6 +38,7 @@ class PackageMasterController extends Controller
             'title' => $request->title,
             'rate' => $request->rate,
             'description' => $request->description,
+            'slugname' => Str::slug($request->name),
             'image' => $img,
             'created_at' => now()
         ]);
@@ -73,6 +75,7 @@ class PackageMasterController extends Controller
             'name' => $request->name,
             'title' => $request->title,
             'rate' => $request->rate,
+            'slugname' => Str::slug($request->name),
             'description' => $request->description,
             'updated_at' => date('Y-m-d H:i:s')
         ];

@@ -14,6 +14,7 @@ class PackageMaster extends Model
         'title',
         'rate',
         'image',
+        'slugname',
         'description',
         'created_at',
         'updated_at',

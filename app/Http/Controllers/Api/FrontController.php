@@ -22,6 +22,10 @@ use App\Models\Specialty;
 use App\Models\Habit;
 use App\Models\Symptom;
 use App\Models\Risk;
+use App\Models\ContactUsInquiry;
+use App\Models\PackageInquiry;
+use App\Models\NewsLetters;
+
 use Google\Service\Monitoring\Custom;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -29,6 +33,43 @@ use App\Models\BaseURL;
 
 class FrontController extends Controller
 {
+
+    public function packageTestlist(Request $request)
+    {
+        try {
+
+            $PackageMaster = PackageMaster::orderBy('id', 'desc')->get()->map(function ($item) {
+                return [
+                    'id'    => $item->id,
+                    'name'  => $item->name,
+                    'slugname'  => $item->slugname,
+
+                ];
+            });
+
+            $TestMaster = TestMaster::orderBy('id', 'desc')->get()->map(function ($item) {
+                return [
+                    'id'    => $item->id,
+                    'name'  => $item->name,
+                ];
+            });
+
+            return response()->json([
+                'message' => 'Data fetched successfully...',
+                'success' => true,
+                'data' => [
+                    'Package' => $PackageMaster,
+                    'Test'      => $TestMaster
+                ]
+            ], 200);
+        } catch (\Throwable $th) {
+
+            return response()->json([
+                'success' => false,
+                'message' => $th->getMessage()
+            ], 500);
+        }
+    }
 
     public function RightHealthpackagelist(Request $request)
     {
@@ -85,50 +126,27 @@ class FrontController extends Controller
         }
     }
 
-    public function Customer_inquiry(Request $request)
+    public function ContactUs_inquiry(Request $request)
     {
 
         try {
             $request->validate([
-                'Customer_name' => 'required',
-                'Customer_email' => 'required',
-                'Customer_phone' => 'required|digits:10|unique:inquiry,customer_phone',
-                'brand' => 'required',
-                'model' => 'required',
-                'device_condition' => 'nullable',
-                'imei_1' => 'required|digits:15',
-                'imei_2' => 'required|digits:15',
-                'expected_amt' => 'required',
-                'message' => 'required',
+                'name' => 'required',
+                'mobile' => 'required|digits:10',
+                'department' => 'required',
+                'email' => 'required',
+                'message' => 'nullable',
             ]);
-            $existingCustomer = Inquiry::where('customer_phone', $request->Customer_phone)->first();
-            if ($existingCustomer) {
-                return response()->json(
-                    [
-                        'success' => false,
-                        'message' => 'A customer with this mobile number already exists.',
-                    ],
-                    409,
-                ); // 409 Conflict HTTP status code
-            }
             $Customerdata = [
-                'customer_name' => $request->Customer_name,
-                'customer_email' => $request->Customer_email,
-                'customer_phone' => $request->Customer_phone,
-                'brand' => $request->brand,
-                'pickup_date' => $request->pickup_date ?? '',
-                'pickup_time' => $request->pickup_time ?? '',
-                'address' => $request->address,
-                'model' => $request->model,
-                'device_condition' => $request->device_condition,
-                'imei_1' => $request->imei_1,
-                'imei_2' => $request->imei_2,
-                'expected_amt' => $request->expected_amt,
-                'message' => $request->message,
+                'name' => $request->name,
+                'mobile' => $request->mobile,
+                'department' => $request->department,
+                'email' => $request->email,
+                'message' => $request->message ?? '',
                 'created_at' => now(),
             ];
 
-            $Customer = Inquiry::create($Customerdata);
+            $ContactUsInquiry = ContactUsInquiry::create($Customerdata);
             $sendEmailDetails = DB::table('sendemaildetails')->where(['id' => 4])->first();
             if (!$sendEmailDetails) {
                 return response()->json([
@@ -143,23 +161,103 @@ class FrontController extends Controller
                 'Subject' => $sendEmailDetails->strSubject ?? '',
             ];
             $data = [
-                'customer_name' => $request->Customer_name,
-                'customer_email' => $request->Customer_email,
-                'customer_phone' => $request->Customer_phone,
-                'brand' => $request->brand,
-                'model' => $request->model,
-                'device_condition' => $request->device_condition,
-                'imei_1' => $request->imei_1,
-                'imei_2' => $request->imei_2,
-                'expected_amt' => $request->expected_amt,
-                'message' => $request->message,
-                'pickup_date' => $request->pickup_date,
-                'pickup_time' => $request->pickup_time,
-                'address' => $request->address,
+                'name' => $request->name,
+                'mobile' => $request->mobile,
+                'department' => $request->department,
+                'email' => $request->email,
+                'message' => $request->message ?? '',
             ];
             Mail::send('emails.contactusmail', ['data' => $data], function ($message) use ($msg) {
                 $message->from($msg['FromMail'], $msg['Title']);
                 $message->to($msg['ToEmail'])->subject($msg['Subject']);
+            });
+            Mail::send('emails.patient_thankyou', ['data' => $data], function ($message) use ($data, $sendEmailDetails) {
+                $message->from($sendEmailDetails->strFromMail, $sendEmailDetails->strTitle);
+                $message->to($data['email'])->subject('Thank You For Contacting Us');
+            });
+            DB::commit();
+            return response()->json(
+                [
+                    'success' => true,
+                    'message' => 'Inquiry Add Successfully.',
+                ],
+                200,
+            );
+        } catch (ValidationException $e) {
+            DB::rollBack();
+            // Format validation errors as a single string
+            $errorMessage = implode(', ', Arr::flatten($e->errors()));
+
+            return response()->json(
+                [
+                    'success' => false,
+                    'message' => $errorMessage,
+                ],
+                422,
+            );
+        } catch (\Throwable $th) {
+            DB::rollBack();
+
+            return response()->json(
+                [
+                    'success' => false,
+                    'error' => $th->getMessage(),
+                ],
+                500,
+            );
+        }
+    }
+
+    public function Package_Test_inquiry(Request $request)
+    {
+
+        try {
+            $request->validate([
+                'name' => 'required',
+                'address' => 'required',
+                'whatsapp_no' => 'required',
+                'email' => 'required',
+                'query' => 'nullable',
+                'type' => 'nullable',
+            ]);
+            $PackageTestdata = [
+                'name' => $request->input('name'),
+                'address' => $request->input('address'),
+                'whatsapp' => $request->input('whatsapp_no'),
+                'email' => $request->input('email'),
+                'query' => $request->input('query'),
+                'type' => $request->input('type') ?? '',
+                'created_at' => now(),
+            ];
+            $PackageInquiry = PackageInquiry::create($PackageTestdata);
+            $sendEmailDetails = DB::table('sendemaildetails')->where(['id' => 4])->first();
+            if (!$sendEmailDetails) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Email configuration not found.'
+                ], 404);
+            }
+            $msg = [
+                'FromMail' => $sendEmailDetails->strFromMail,
+                'Title' => $sendEmailDetails->strTitle,
+                'ToEmail' => 'ai.dev.laravel10@gmail.com',
+                'Subject' => $sendEmailDetails->strSubject ?? '',
+            ];
+            $data = [
+                'name' => $request->input('name'),
+                'address' => $request->input('address'),
+                'whatsapp' => $request->input('whatsapp_no'),
+                'email' => $request->input('email'),
+                'query' => $request->input('query'),
+                'type' => $request->input('type') ?? '',
+            ];
+            Mail::send('emails.PackageTestInquirymail', ['data' => $data], function ($message) use ($msg) {
+                $message->from($msg['FromMail'], $msg['Title']);
+                $message->to($msg['ToEmail'])->subject($msg['Subject']);
+            });
+            Mail::send('emails.Packagepatient_thankyou', ['data' => $data], function ($message) use ($data, $sendEmailDetails) {
+                $message->from($sendEmailDetails->strFromMail, $sendEmailDetails->strTitle);
+                $message->to($data['email'])->subject('Thank You For Contacting Us');
             });
             DB::commit();
             return response()->json(
@@ -231,7 +329,7 @@ class FrontController extends Controller
                     "designation" => $Test->designation,
                     "city" => $Test->city,
                     "Title" => $Test->title,
-
+                    "photo" => asset('uploads/testimonial/' . $Test->photo)
                 );
             }
 
@@ -241,7 +339,31 @@ class FrontController extends Controller
                 'data' => $data,
             ], 200);
         } catch (\Throwable $th) {
-            // If there's an error, rollback any database transactions and return an error response.
+            DB::rollBack();
+            return response()->json(['error' => $th->getMessage()], 500);
+        }
+    }
+
+    public function Newseventlist(Request $request)
+    {
+        try {
+            $NewsLetters = NewsLetters::orderby('id', 'desc')->get();
+            $data = [];
+            foreach ($NewsLetters as $News) {
+                $data[]  = array(
+                    "id" => $News->id,
+                    "date" => $News->date,
+                    "Title" => $News->title,
+                    "image" => asset('uploads/NewsLetters/' . $News->image)
+                );
+            }
+
+            return response()->json([
+                'message' => 'successfully News Events fetched...',
+                'success' => true,
+                'data' => $data,
+            ], 200);
+        } catch (\Throwable $th) {
             DB::rollBack();
             return response()->json(['error' => $th->getMessage()], 500);
         }
@@ -285,6 +407,7 @@ class FrontController extends Controller
                     "name" => $pack->name,
                     "title" => $pack->title,
                     "rate" => $pack->rate,
+                    "slugname" => $pack->slugname,
                     "description" => $pack->description,
                     "image" => asset('uploads/Package/' . $pack->image)
                 );

@@ -15,6 +15,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\PackageMasterController;
 use App\Http\Controllers\TestMasterController;
 use App\Http\Controllers\SubCategoryController;
+use App\Http\Controllers\NewsLetterController;
 
 use App\Http\Controllers\SpecialtyController;
 use App\Http\Controllers\RiskController;
@@ -104,6 +105,15 @@ Route::prefix('admin')->name('Risk.')->middleware('auth')->group(function () {
 
     Route::post('Risk/update', [RiskController::class, 'update'])->name('update');
     Route::delete('Risk/delete', [RiskController::class, 'delete'])->name('delete');
+});
+
+Route::prefix('admin')->name('NewsLetter.')->middleware('auth')->group(function () {
+    Route::get('NewsLetter', [NewsLetterController::class, 'index'])->name('index');
+    Route::post('NewsLetter/store', [NewsLetterController::class, 'store'])->name('store');
+    Route::get('NewsLetter/edit/{id}', [NewsLetterController::class, 'edit'])->name('edit');
+
+    Route::post('NewsLetter/update', [NewsLetterController::class, 'update'])->name('update');
+    Route::delete('NewsLetter/delete', [NewsLetterController::class, 'delete'])->name('delete');
 });
 
 Route::prefix('admin')->name('Symptom.')->middleware('auth')->group(function () {

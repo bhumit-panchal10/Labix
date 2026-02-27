@@ -28,12 +28,16 @@ Route::get('/clear-cache', function () {
     Artisan::call('view:clear');
 });
 
-Route::post('/Customer_inquiry', [FrontController::class, 'Customer_inquiry']);
+Route::post('/ContactUs_inquiry', [FrontController::class, 'ContactUs_inquiry']);
+Route::post('/Package_Test_inquiry', [FrontController::class, 'Package_Test_inquiry']);
+
 Route::post('/blogs', [FrontController::class, 'blogs'])->name('blogs');
 Route::post('/blog/details', [FrontController::class, 'blog_details'])->name('blog_details');
 Route::post('/faqlist', [FrontController::class, 'faqlist'])->name('faqlist');
 Route::post('/popular/Testlist', [FrontController::class, 'testlist'])->name('testlist');
 Route::post('/package/list', [FrontController::class, 'packagelist'])->name('packagelist');
 Route::post('/Right/Health/package/list', [FrontController::class, 'RightHealthpackagelist'])->name('RightHealthpackagelist');
+Route::post('/package/Test/list', [FrontController::class, 'packageTestlist'])->name('packageTestlist');
+Route::post('/Newseventlist', [FrontController::class, 'Newseventlist'])->name('Newseventlist');
 
 Route::post('/testimoniallist', [FrontController::class, 'testimoniallist'])->name('testimoniallist');

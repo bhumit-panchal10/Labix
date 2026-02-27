@@ -14,6 +14,7 @@ class PackageInquiry extends Model
         'whatsapp',
         'email',
         'query',
+        'type',
         'created_at',
         'updated_at'
     ];
