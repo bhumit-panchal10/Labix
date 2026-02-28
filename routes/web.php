@@ -23,7 +23,8 @@ use App\Http\Controllers\SymptomController;
 use App\Http\Controllers\HabitController;
 use App\Http\Controllers\ContactUsInquiryController;
 use App\Http\Controllers\PackageInquiryController;
-
+use App\Http\Controllers\CmsController;
+use App\Http\Controllers\PackageDescriptionController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -164,6 +165,18 @@ Route::prefix('admin')->name('PackageMaster.')->middleware('auth')->group(functi
     Route::delete('/PackageMaster/delete', [PackageMasterController::class, 'delete'])->name('delete');
 });
 
+Route::get('/package-description/{id}', [PackageDescriptionController::class, 'create'])
+    ->name('PackageDescription.create');
+
+Route::post('/package-description/store', [PackageDescriptionController::class, 'store'])
+    ->name('PackageDescription.store');
+
+Route::get('/package-description/edit/{id}', [PackageDescriptionController::class, 'edit'])
+    ->name('PackageDescription.edit');
+
+Route::post('/package-description/update', [PackageDescriptionController::class, 'update'])
+    ->name('PackageDescription.update');
+
 //Test Master
 Route::prefix('admin')->name('TestMaster.')->middleware('auth')->group(function () {
     Route::get('/TestMaster/index', [TestMasterController::class, 'index'])->name('index');
@@ -186,6 +199,12 @@ Route::prefix('admin')->name('metaData.')->middleware('auth')->group(function ()
     Route::get('/seo/index', [MetaDataController::class, 'index'])->name('index');
     Route::get('seo/{id}/edit', [MetaDataController::class, 'edit'])->name('edit');
     Route::put('seo/{id}', [MetaDataController::class, 'update'])->name('update');
+});
+
+Route::prefix('admin')->name('cms.')->middleware('auth')->group(function () {
+    Route::get('/cms/index', [CmsController::class, 'index'])->name('index');
+    Route::get('cms/{id}/edit', [CmsController::class, 'edit'])->name('edit');
+    Route::put('cms/{id}', [CmsController::class, 'update'])->name('update');
 });
 
 //Setting

@@ -40,4 +40,10 @@ Route::post('/Right/Health/package/list', [FrontController::class, 'RightHealthp
 Route::post('/package/Test/list', [FrontController::class, 'packageTestlist'])->name('packageTestlist');
 Route::post('/Newseventlist', [FrontController::class, 'Newseventlist'])->name('Newseventlist');
 
+Route::post('/package-detail', [FrontController::class, 'packageDetail']);
+Route::post('/cmslist', [FrontController::class, 'cmslist']);
+
+Route::post('/search-packages', [FrontController::class, 'searchPackages']);
+Route::post('/search', [FrontController::class, 'search']);
+
 Route::post('/testimoniallist', [FrontController::class, 'testimoniallist'])->name('testimoniallist');
