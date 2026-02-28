@@ -165,6 +165,14 @@
                         </li>
 
                         <li class="nav-item">
+                            <a class="nav-link menu-link @if (request()->routeIs('cms.index')) {{ 'active' }} @endif"
+                                href="{{ route('cms.index') }}">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span data-key="t-dashboards">Cms</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
                             <a class="nav-link menu-link @if (request()->routeIs('ContactUsInquiry.index')) {{ 'active' }} @endif"
                                 href="{{ route('ContactUsInquiry.index') }}">
                                 <i class="fa-solid fa-circle-question"></i>

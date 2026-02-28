@@ -27,6 +27,8 @@
                                             <th width="2%"> Name</th>
                                             <th width="5%">Title</th>
                                             <th width="5%">Rate</th>
+                                            <th width="5%">Preparation</th>
+                                            <th width="5%">Turnaround Time</th>
                                             <th width="5%">Image</th>
                                             <th width="1%">Action</th>
                                         </tr>
@@ -40,6 +42,8 @@
                                                 <td>{{ $Package->name ?? '' }}</td>
                                                 <td>{{ $Package->title ?? '' }}</td>
                                                 <td>{{ $Package->rate ?? '' }}</td>
+                                                <td>{{ $Package->Preparation ?? '' }}</td>
+                                                <td>{{ $Package->TurnaroundTime ?? '' }}</td>
                                                 <td class="text-center">
                                                     @if ($Package->image)
                                                         <img src="{{ asset('uploads/Package') . '/' . $Package->image }}"
@@ -60,6 +64,11 @@
                                                             title="Delete" data-bs-target="#deleteRecordModal"
                                                             onclick="deleteData(<?= $Package->id ?>);">
                                                             <i class="fa fa-trash" aria-hidden="true"></i>
+                                                        </a>
+
+                                                        <a class="mx-1" title="Add Description"
+                                                            href="{{ route('PackageDescription.create', $Package->id) }}">
+                                                            <i class="fa fa-plus-circle text-success"></i>
                                                         </a>
 
                                                     </div>

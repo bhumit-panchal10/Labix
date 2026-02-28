@@ -20,4 +20,9 @@ class TestMaster extends Model
         'created_at',
         'updated_at',
     ];
+
+    public function packages()
+    {
+        return $this->belongsToMany(PackageMaster::class, 'package_tests', 'test_ids', 'package_id');
+    }
 }

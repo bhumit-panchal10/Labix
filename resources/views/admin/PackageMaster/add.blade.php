@@ -20,29 +20,46 @@
                             @csrf
 
                             <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label>Name</label>
+                                        <input type="text" name="name" class="form-control" required>
+                                    </div>
 
-                                <div class="mb-3">
-                                    <label>Name</label>
-                                    <input type="text" name="name" class="form-control" required>
+                                    <div class="col-md-3">
+                                        <label>Title</label>
+                                        <input type="text" name="title" class="form-control" required>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label>Rate</label>
+                                        <input type="text" name="rate" class="form-control" required>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label>Tests (Multiple)</label>
+                                        <select name="tests[]" id="tests" class="form-control" multiple>
+                                            @foreach ($tests as $test)
+                                                <option value="{{ $test->id }}">{{ $test->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
-
-                                <div class="mb-3">
-                                    <label>Title</label>
-                                    <input type="text" name="title" class="form-control" required>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label>Preparation</label>
+                                        <textarea class="form-control" name="Preparation" rows="6"></textarea>
+                                    </div>
                                 </div>
-
-                                <div class="mb-3">
-                                    <label>Rate</label>
-                                    <input type="text" name="rate" class="form-control" required>
-                                </div>
-
-                                <div class="mb-3">
-                                    <label>Tests (Multiple)</label>
-                                    <select name="tests[]" id="tests" class="form-control" multiple>
-                                        @foreach ($tests as $test)
-                                            <option value="{{ $test->id }}">{{ $test->name }}</option>
-                                        @endforeach
-                                    </select>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label>Turnaround Time</label>
+                                        <input type="text" name="turnaround_time" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label>Image</label>
+                                        <input type="file" name="image" class="form-control">
+                                    </div>
                                 </div>
 
                                 <div class="mb-3">
@@ -50,9 +67,70 @@
                                     <textarea class="form-control ckeditor" name="description" rows="6"></textarea>
                                 </div>
 
-                                <div class="mb-3">
-                                    <label>Image</label>
-                                    <input type="file" name="image" class="form-control">
+                                <div class="col-md-6 mt-2">
+
+                                    <div class="form-group {{ $errors->has('metaTitle') ? 'has-error' : '' }} mb-2">
+
+                                        <label for="metaTitle">*Meta Title</label>
+
+                                        <input type="text" id="metaTitle" name="metaTitle" class="form-control"
+                                            value="{{ old('metaTitle', isset($metaData) ? $metaData->metaTitle : '') }}"
+                                            required>
+                                        @if ($errors->has('metaTitle'))
+                                            <em class="invalid-feedback">
+                                                {{ $errors->first('metaTitle') }}
+                                            </em>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mt-2">
+                                        <div class="form-group {{ $errors->has('metaKeyword') ? 'has-error' : '' }} mb-2">
+
+                                            <label for="metaKeyword">*Meta Keyword</label>
+
+                                            <textarea id="metaKeyword" name="metaKeyword" rows="7" class="form-control" required>{{ old('metaKeyword', isset($metaData) ? $metaData->metaKeyword : '') }}</textarea>
+                                            @if ($errors->has('metaKeyword'))
+                                                <em class="invalid-feedback">
+                                                    {{ $errors->first('metaKeyword') }}
+                                                </em>
+                                            @endif
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mt-2">
+                                        <div
+                                            class="form-group {{ $errors->has('metaDescription') ? 'has-error' : '' }} mb-2">
+                                            <label for="metaDescription">Meta Description</label>
+                                            <textarea id="metaDescription" name="metaDescription" rows="7" class="form-control">{{ old('metaDescription', isset($metaData) ? $metaData->metaDescription : '') }}</textarea>
+                                            @if ($errors->has('metaDescription'))
+                                                <em class="invalid-feedback">
+                                                    {{ $errors->first('metaDescriptions') }}
+                                                </em>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group {{ $errors->has('head') ? 'has-error' : '' }} mb-2">
+                                    <label for="head">Head</label>
+                                    <textarea id="head" name="head" rows="8" class="form-control">{{ old('head', isset($metaData) ? $metaData->head : '') }}</textarea>
+                                    @if ($errors->has('head'))
+                                        <em class="invalid-feedback">
+                                            {{ $errors->first('head') }}
+                                        </em>
+                                    @endif
+                                </div>
+
+                                <div class="form-group {{ $errors->has('body') ? 'has-error' : '' }} mb-2">
+                                    <label for="body">Body</label>
+                                    <textarea id="body" name="body" rows="8" class="form-control">{{ old('body', isset($metaData) ? $metaData->body : '') }}</textarea>
+                                    @if ($errors->has('body'))
+                                        <em class="invalid-feedback">
+                                            {{ $errors->first('body') }}
+                                        </em>
+                                    @endif
                                 </div>
 
                             </div>

@@ -25,7 +25,6 @@ class PackageMasterController extends Controller
 
     public function create(Request $request)
     {
-
         $img = "";
         if ($request->hasFile('image')) {
             $image = $request->file('image');
@@ -38,6 +37,13 @@ class PackageMasterController extends Controller
             'title' => $request->title,
             'rate' => $request->rate,
             'description' => $request->description,
+            'Preparation' => $request->Preparation,
+            'turnaround_time' => $request->TurnaroundTime,
+            'meta_title' => $request->metaTitle,
+            'meta_keyword' => $request->metaKeyword,
+            'meta_desc' => $request->metaDescription,
+            'head' => $request->head,
+            'body' => $request->body,
             'slugname' => Str::slug($request->name),
             'image' => $img,
             'created_at' => now()
@@ -71,12 +77,20 @@ class PackageMasterController extends Controller
 
     public function update(Request $request)
     {
+
         $updateData = [
             'name' => $request->name,
             'title' => $request->title,
             'rate' => $request->rate,
+            'meta_title' => $request->metaTitle,
+            'meta_keyword' => $request->metaKeyword,
+            'meta_desc' => $request->metaDescription,
+            'head' => $request->head,
+            'body' => $request->body,
             'slugname' => Str::slug($request->name),
             'description' => $request->description,
+            'Preparation' => $request->Preparation,
+            'TurnaroundTime' => $request->TurnaroundTime,
             'updated_at' => date('Y-m-d H:i:s')
         ];
 
